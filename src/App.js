@@ -30,8 +30,8 @@ function App() {
         ))}
       </div>
       <img className="earthImage" src={earthImage} alt="earthImage" />
-      <div className="joinBtn" onClick={() => setModalShow(true)}>
-        Join Now
+      <div onClick={() => setModalShow(true)}>
+        <span className="joinBtn">Join Now</span>
       </div>
       <MyVerticallyCenteredModal
         show={modalShow}

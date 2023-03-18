@@ -30,21 +30,21 @@ function MyVerticallyCenteredModal(props) {
           <Modal.Title id="contained-modal-title-vcenter">Join Now</Modal.Title>
         </Modal.Header>
         <Modal.Body>
-          <Form.Group controlId="validationCustom01">
+          <Form.Group className="mb-2" controlId="validationCustom01">
             <Form.Label>Name :</Form.Label>
             <Form.Control required type="text" placeholder="First name" />
             <Form.Control.Feedback type="invalid">
               Please provide a valid name.
             </Form.Control.Feedback>
           </Form.Group>
-          <Form.Group controlId="validationCustom01">
+          <Form.Group className="mb-2" controlId="validationCustom01">
             <Form.Label>Email :</Form.Label>
             <Form.Control required type="email" placeholder="Email Address" />
             <Form.Control.Feedback type="invalid">
               Please provide a valid email.
             </Form.Control.Feedback>
           </Form.Group>
-          <Form.Group controlId="validationCustom01">
+          <Form.Group className="mb-2" controlId="validationCustom01">
             <Form.Label>Phone :</Form.Label>
             <Form.Control required type="text" placeholder="Phone Number" />
             <Form.Control.Feedback type="invalid">
@@ -53,7 +53,9 @@ function MyVerticallyCenteredModal(props) {
           </Form.Group>
         </Modal.Body>
         <Modal.Footer>
-          <Button type="submit">Submit</Button>
+          <Button className="bg-dark" type="submit">
+            Submit
+          </Button>
         </Modal.Footer>
       </Form>
     </Modal>

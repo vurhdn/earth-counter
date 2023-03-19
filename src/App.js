@@ -39,53 +39,63 @@ function App() {
 
   return (
     <div className="App">
-      <ul>
-        <li>
-          <a onClick={() => setIsAbout(true)}>About</a>
-        </li>
-        <li>
-          <a href="https://gofund.me/9e8f222a" target="_blank" rel="noreferrer">
-            Contribute
-          </a>
-        </li>
-      </ul>
-      <div className="counter">
-        {countArray.map((count) => (
-          <span class="clock-block">
-            <span class="clock-val">{count}</span>
-          </span>
-        ))}
-      </div>
-      <div>
-        <img className="earthImage" src={earthImage} alt="earthImage" />
-      </div>
-      {isRegisteredUser ? (
-        <div>
-          <span className="joinBtn "> Joined </span>
-        </div>
-      ) : (
-        <div className="btnWrapper">
-          <div className="btns">
+      <div className="star-field">
+        <div className="layer"></div>
+        <div className="layer"></div>
+        <div className="layer"></div>
+
+        <ul>
+          <li>
+            <a onClick={() => setIsAbout(true)}>About</a>
+          </li>
+          <li>
             <a
-              className="blue-btn btnContent"
-              onClick={() => {
-                setModalShow(true);
-                setIsUpdate();
-              }}
+              href="https://gofund.me/9e8f222a"
+              target="_blank"
+              rel="noreferrer"
             >
-              Join Now
+              Contribute
             </a>
-          </div>
-          {/* <span className="joinBtn cursor-pointer"> Join Now </span> */}
+          </li>
+        </ul>
+        <div className="counter">
+          {countArray.map((count) => (
+            <span class="clock-block">
+              <span class="clock-val">{count}</span>
+            </span>
+          ))}
         </div>
-      )}
-      <MyVerticallyCenteredModal
-        show={modalShow}
-        onHide={() => setModalShow(false)}
-        onSubmit={handleSubmit}
-        handleError={handleError}
-      />
-      {isAbout && <About setIsAbout={setIsAbout} />}
+        <div>
+          <img className="earthImage" src={earthImage} alt="earthImage" />
+        </div>
+        {isRegisteredUser ? (
+          <div>
+            <span className="joinBtn "> Joined </span>
+          </div>
+        ) : (
+          <div className="btnWrapper">
+            <div className="btns">
+              <a
+                className="blue-btn btnContent"
+                onClick={() => {
+                  setModalShow(true);
+                  setIsUpdate();
+                }}
+              >
+                Join Now
+              </a>
+            </div>
+            {/* <span className="joinBtn cursor-pointer"> Join Now </span> */}
+          </div>
+        )}
+        <MyVerticallyCenteredModal
+          show={modalShow}
+          onHide={() => setModalShow(false)}
+          onSubmit={handleSubmit}
+          handleError={handleError}
+        />
+        {isAbout && <About setIsAbout={setIsAbout} />}
+      </div>
     </div>
   );
 }

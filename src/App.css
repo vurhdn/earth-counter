@@ -9,31 +9,31 @@
 
 @keyframes sf-fly-by-1 {
   from {
-    transform: translateZ(-600px);
+    transform: translateZ(-300px);
     opacity: 0.5;
   }
   to {
-    transform: translateZ(0);
+    transform: translateZ(300px);
     opacity: 0.5;
   }
 }
 @keyframes sf-fly-by-2 {
   from {
-    transform: translateZ(-1200px);
+    transform: translateZ(-900px);
     opacity: 0.5;
   }
   to {
-    transform: translateZ(-600px);
+    transform: translateZ(-300px);
     opacity: 0.5;
   }
 }
 @keyframes sf-fly-by-3 {
   from {
-    transform: translateZ(-1800px);
+    transform: translateZ(-1400px);
     opacity: 0.5;
   }
   to {
-    transform: translateZ(-1200px);
+    transform: translateZ(-800px);
     opacity: 0.5;
   }
 }

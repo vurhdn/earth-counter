@@ -5,9 +5,12 @@ import { useEffect, useState } from "react";
 import { useCookies } from "react-cookie";
 import { getUsers } from "./utils/api";
 import { getCountArray } from "./utils/general";
+import About from "./Component/About";
 
 function App() {
   const [modalShow, setModalShow] = useState(false);
+  const [isAbout, setIsAbout] = useState(false);
+  const [isUpdate, setIsUpdate] = useState();
   const [userCount, setUserCount] = useState(0);
   const [cookies, setCookie] = useCookies(["fetchUser"]);
 
@@ -21,9 +24,15 @@ function App() {
     // return () => {
     //   clearInterval(interval);
     // };
-  }, [modalShow]);
+  }, [isUpdate]);
 
   const handleSubmit = (data) => {
+    setCookie("fetchUser", true, { path: "/" });
+    setModalShow(false);
+    setIsUpdate("update");
+  };
+
+  const handleError = () => {
     setCookie("fetchUser", true, { path: "/" });
     setModalShow(false);
   };
@@ -32,7 +41,7 @@ function App() {
     <div className="App">
       <ul>
         <li>
-          <a href="#11">About</a>
+          <a onClick={() => setIsAbout(true)}>About</a>
         </li>
         <li>
           <a href="https://gofund.me/9e8f222a" target="_blank" rel="noreferrer">
@@ -55,11 +64,28 @@ function App() {
           <span className="joinBtn "> Joined </span>
         </div>
       ) : (
-        <div onClick={() => setModalShow(true)}>
-          <span className="joinBtn cursor-pointer"> Join Now </span>
+        <div className="btnWrapper">
+          <div className="btns">
+            <a
+              className="blue-btn btnContent"
+              onClick={() => {
+                setModalShow(true);
+                setIsUpdate();
+              }}
+            >
+              Join Now
+            </a>
+          </div>
+          {/* <span className="joinBtn cursor-pointer"> Join Now </span> */}
         </div>
       )}
-      <MyVerticallyCenteredModal show={modalShow} onHide={() => setModalShow(false)} onSubmit={handleSubmit} />
+      <MyVerticallyCenteredModal
+        show={modalShow}
+        onHide={() => setModalShow(false)}
+        onSubmit={handleSubmit}
+        handleError={handleError}
+      />
+      {isAbout && <About setIsAbout={setIsAbout} />}
     </div>
   );
 }

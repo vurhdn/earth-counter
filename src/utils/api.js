@@ -5,7 +5,6 @@ export const createUser = async (data) => {
   try {
     const result = await axios.post(USER_API, data);
     const responseData = await result.data;
-    console.log("result", responseData);
     return responseData;
   } catch (e) {
     return Promise.reject(e);

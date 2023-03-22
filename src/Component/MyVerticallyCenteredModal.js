@@ -16,23 +16,22 @@ function MyVerticallyCenteredModal(props) {
   const [showError, setShowError] = useState(false);
   const onSubmit = async (data) => {
     const body = data.phone ? data : { ...data, phone: "0" };
-    const result = await createUser(body);
-    if (result.status !== 200) {
-      console.log("RESULT", result);
-      setShowError(true);
-      props.handleError();
-    } else {
-      props.onSubmit();
+    try {
+      const result = await createUser(body);
+      if (result) {
+        props.onSubmit();
+      }
+    } catch (e) {
+      if (e?.response?.data?.message === "User already exists") {
+        props.handleError();
+      } else {
+        setShowError(true);
+      }
     }
   };
 
   return (
-    <Modal
-      {...props}
-      size="md"
-      aria-labelledby="contained-modal-title-vcenter"
-      centered
-    >
+    <Modal {...props} size="md" aria-labelledby="contained-modal-title-vcenter" centered>
       <Formik
         validationSchema={schema}
         onSubmit={onSubmit}
@@ -42,22 +41,12 @@ function MyVerticallyCenteredModal(props) {
           email: "",
         }}
       >
-        {({
-          handleSubmit,
-          handleChange,
-          handleBlur,
-          values,
-          touched,
-          isValid,
-          errors,
-        }) => {
+        {({ handleSubmit, handleChange, handleBlur, values, touched, isValid, errors }) => {
           console.log("ERRORS", errors, touched);
           return (
             <Form noValidate onSubmit={handleSubmit}>
               <Modal.Header closeButton>
-                <Modal.Title id="contained-modal-title-vcenter">
-                  Join Now
-                </Modal.Title>
+                <Modal.Title id="contained-modal-title-vcenter">Join Now</Modal.Title>
               </Modal.Header>
               <Modal.Body>
                 <Form.Group className="mb-2" controlId="validationCustom01">
@@ -70,9 +59,7 @@ function MyVerticallyCenteredModal(props) {
                     onChange={handleChange}
                     isInvalid={!!errors.name}
                   />
-                  <Form.Control.Feedback type="invalid">
-                    Please provide a valid name.
-                  </Form.Control.Feedback>
+                  <Form.Control.Feedback type="invalid">Please provide a valid name.</Form.Control.Feedback>
                 </Form.Group>
                 <Form.Group className="mb-2" controlId="validationCustom01">
                   <Form.Label>Email :</Form.Label>
@@ -84,9 +71,7 @@ function MyVerticallyCenteredModal(props) {
                     onChange={handleChange}
                     isInvalid={!!errors.email}
                   />
-                  <Form.Control.Feedback type="invalid">
-                    Please provide a valid email.
-                  </Form.Control.Feedback>
+                  <Form.Control.Feedback type="invalid">Please provide a valid email.</Form.Control.Feedback>
                 </Form.Group>
                 <Form.Group className="mb-2" controlId="validationCustom01">
                   <Form.Label>Phone :</Form.Label>
@@ -101,7 +86,7 @@ function MyVerticallyCenteredModal(props) {
                 </Form.Group>
                 {showError && (
                   <Alert key="danger" variant="danger">
-                    User already registered
+                    Network error
                   </Alert>
                 )}
               </Modal.Body>

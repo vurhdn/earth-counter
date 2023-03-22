@@ -29,6 +29,7 @@ function App() {
   const handleSubmit = (data) => {
     setCookie("fetchUser", true, { path: "/" });
     setModalShow(false);
+    setUserCount(userCount + 1);
     setIsUpdate("update");
   };
 
@@ -49,11 +50,7 @@ function App() {
             <a onClick={() => setIsAbout(true)}>About</a>
           </li>
           <li>
-            <a
-              href="https://gofund.me/9e8f222a"
-              target="_blank"
-              rel="noreferrer"
-            >
+            <a href="https://gofund.me/9e8f222a" target="_blank" rel="noreferrer">
               Contribute
             </a>
           </li>

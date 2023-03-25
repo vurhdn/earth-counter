@@ -1,11 +1,12 @@
 import React from "react";
 
-const About = ({ setIsAbout }) => {
+const About = (props) => {
+  console.log("About", props.isAbout);
   return (
-    <div className="about">
+    <div className={props.isAbout ? "about" : "about close"}>
       <ul className="about-nav">
         <li>
-          <a onClick={() => setIsAbout(false)}>Home</a>
+          <a onClick={() => props.setIsAbout(false)}>Home</a>
         </li>
         <li>
           <a href="https://gofund.me/9e8f222a" target="_blank" rel="noreferrer">

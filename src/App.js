@@ -50,7 +50,11 @@ function App() {
             <a onClick={() => setIsAbout(true)}>About</a>
           </li>
           <li>
-            <a href="https://gofund.me/9e8f222a" target="_blank" rel="noreferrer">
+            <a
+              href="https://gofund.me/9e8f222a"
+              target="_blank"
+              rel="noreferrer"
+            >
               Contribute
             </a>
           </li>
@@ -91,7 +95,7 @@ function App() {
           onSubmit={handleSubmit}
           handleError={handleError}
         />
-        {isAbout && <About setIsAbout={setIsAbout} />}
+        <About setIsAbout={setIsAbout} isAbout={isAbout} />
       </div>
     </div>
   );
